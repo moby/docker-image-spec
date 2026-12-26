@@ -29,6 +29,19 @@ type DockerOCIImageConfigExt struct {
 	Shell   []string `json:",omitempty"` // Shell for shell-form of RUN, CMD, ENTRYPOINT
 }
 
+// HealthcheckTestType identifies the operation specified by the first
+// element of [HealthcheckConfig.Test].
+//
+// The supported types are [HealthcheckTestNone], [HealthcheckTestCmd],
+// and [HealthcheckTestCmdShell].
+type HealthcheckTestType = string
+
+const (
+	HealthcheckTestNone     HealthcheckTestType = "NONE"      // HealthcheckTestNone disables the health check.
+	HealthcheckTestCmd      HealthcheckTestType = "CMD"       // HealthcheckTestCmd executes the command directly.
+	HealthcheckTestCmdShell HealthcheckTestType = "CMD-SHELL" // HealthcheckTestCmdShell executes the command using the container's configured shell.
+)
+
 // HealthcheckConfig defines the health check for a container.
 type HealthcheckConfig struct {
 	// Test specifies the test to perform to determine whether the container
@@ -42,6 +55,8 @@ type HealthcheckConfig struct {
 	//   - ["CMD", arg1, arg2, ...]: execute the arguments directly.
 	//   - ["CMD-SHELL", command]: execute the command using the configured
 	//     shell, or the platform's default shell if none is configured.
+	//
+	// See HealthcheckTestType for the corresponding constants.
 	Test []string `json:",omitempty"`
 
 	// Zero means to inherit. Durations are expressed as integer nanoseconds.
