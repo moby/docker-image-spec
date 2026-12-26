@@ -29,15 +29,34 @@ type DockerOCIImageConfigExt struct {
 	Shell   []string `json:",omitempty"` // Shell for shell-form of RUN, CMD, ENTRYPOINT
 }
 
-// HealthcheckConfig holds configuration settings for the HEALTHCHECK feature.
+// HealthcheckTestType identifies the operation specified by the first
+// element of [HealthcheckConfig.Test].
+//
+// The supported types are [HealthcheckTestNone], [HealthcheckTestCmd],
+// and [HealthcheckTestCmdShell].
+type HealthcheckTestType = string
+
+const (
+	HealthcheckTestNone     HealthcheckTestType = "NONE"      // HealthcheckTestNone disables the health check.
+	HealthcheckTestCmd      HealthcheckTestType = "CMD"       // HealthcheckTestCmd executes the command directly.
+	HealthcheckTestCmdShell HealthcheckTestType = "CMD-SHELL" // HealthcheckTestCmdShell executes the command using the container's configured shell.
+)
+
+// HealthcheckConfig defines the health check for a container.
 type HealthcheckConfig struct {
-	// Test is the test to perform to check that the container is healthy.
-	// An empty slice means to inherit the default.
-	// The options are:
-	// {} : inherit healthcheck
-	// {"NONE"} : disable healthcheck
-	// {"CMD", args...} : exec arguments directly
-	// {"CMD-SHELL", command} : run command with system's default shell
+	// Test specifies the test to perform to determine whether the container
+	// is healthy. The first element specifies the test type, and subsequent
+	// elements specify the command and its arguments, if applicable.
+	//
+	// The supported forms are:
+	//
+	//   - []: inherit the health check from the base image.
+	//   - ["NONE"]: disable the health check.
+	//   - ["CMD", arg1, arg2, ...]: execute the arguments directly.
+	//   - ["CMD-SHELL", command]: execute the command using the configured
+	//     shell, or the platform's default shell if none is configured.
+	//
+	// See HealthcheckTestType for the corresponding constants.
 	Test []string `json:",omitempty"`
 
 	// Zero means to inherit. Durations are expressed as integer nanoseconds.
