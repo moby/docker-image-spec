@@ -363,10 +363,10 @@ whitespace. It has been added to this example for clarity.
                         The test to perform to check that the container is healthy.
                         The options are:
                         <ul>
-                            <li><code>[]</code> : inherit healthcheck from base image</li>
-                            <li><code>["NONE"]</code> : disable healthcheck</li>
-                            <li><code>["CMD", arg1, arg2, ...]</code> : exec arguments directly</li>
-                            <li><code>["CMD-SHELL", command]</code> : run command with system's default shell</li>
+                            <li><code>[]</code>: inherit healthcheck from base image</li>
+                            <li><code>["NONE"]</code>: disable healthcheck</li>
+                            <li><code>["CMD", arg1, arg2, ...]</code>: exec arguments directly</li>
+                            <li><code>["CMD-SHELL", command]</code>: execute the command using the configured shell, or the platform's default shell if none is configured</li>
                         </ul>
                         The test command should exit with a status of 0 if the container is healthy,
                         or with 1 if it is unhealthy.
